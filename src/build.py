@@ -1,6 +1,6 @@
 import base64,os
 # Adresse du serveur de scores ; vide = classement masqué
-API=os.environ.get('API','')
+API=os.environ.get('API','https://gravel-noel-scores.jpdu01.workers.dev/tessie')
 b=lambda f:base64.b64encode(open(f,'rb').read()).decode(); r=lambda f:open(f).read()
 three=r('three.min.js')
 css='''@font-face{font-family:NS;font-weight:600;src:url(data:font/ttf;base64,%s)}@font-face{font-family:NS;font-weight:900;src:url(data:font/ttf;base64,%s)}

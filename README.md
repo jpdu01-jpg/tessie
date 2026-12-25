@@ -12,6 +12,10 @@ Cinq niveaux, 5 vies pour toute la partie, deux balles cachées par niveau.
 - Tactile : joystick à gauche, saut à droite
 - Manette : stick gauche pour courir, A, B, X ou Y pour sauter
 
+## Classement
+
+Le nom est demandé au début de la partie et le score part tout seul à la fin. La base ne contient que le nom choisi, le score, la date et un numéro d'appareil aléatoire. Le serveur est partagé avec [Gravel Noël](https://github.com/jpdu01-jpg/gravel-noel) (`serveur/worker.js`), dans une table séparée.
+
 ## Fabrication
 
 Le jeu tient dans `index.html`. Les sources sont dans `src/` ; `cd src && python3 build.py` le reconstruit.
