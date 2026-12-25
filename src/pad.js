@@ -25,7 +25,7 @@ function padPoll(dt){pad.x=pad.z=pad.j=0;if(!navigator.getGamepads||!document.ha
  const ready=pad.c||pad.a.n>3||centre(g,dt);if(cal.on==3)dots(i=>dz2(g,i));
  const std=g.mapping=='standard',B=i=>!!(g.buttons[i]&&g.buttons[i].pressed),now=g.buttons.map(b=>b.pressed),hitB=i=>B(i)&&!pad.was[i],dz=(a,b)=>{if(!ready)return[0,0];a=axis(g,a);b=axis(g,b);const D=pad.c?pad.c.dz:.25,n=Math.hypot(a,b),k=n<D?0:Math.min(1,(n-D)/(.95-D))/n;return[a*k,b*k]};
  let[x,z]=dz(0,1);if(std){x+=B(15)-B(14);z+=B(13)-B(12)}x=cl(x,-1,1);z=cl(z,-1,1);if(x||z||now.includes(true))document.body.classList.add('pad');const[cx,cy]=std?dz(2,3):[0,0],jump=[0,1,2,3];
- if(mode=='play'){if(std&&hitB(9)){pad.was=now;return pause(1)}pad.x=x;pad.z=z;pad.j=jump.some(B)?1:0;if(jump.some(hitB)&&W)W.pl.jb=.13;if(W)W.yaw-=cx*2.4*dt;pad.dir='-'}
+ if(mode=='play'){if(std&&hitB(9)){pad.was=now;return pause(1)}pad.x=x;pad.z=z;pad.j=jump.some(B)?1:0;if(jump.some(hitB)&&W)W.pl.jb=.13;if(W&&cx){W.yaw-=cx*2.4*dt;W.yh=2.5}pad.dir='-'}
  else{const d=Math.max(Math.abs(x),Math.abs(z))<.5?'':Math.abs(x)>Math.abs(z)?x>0?'r':'l':z>0?'d':'u';if(pad.dir=='-'){if(!d)pad.dir=''}else if(d!=pad.dir){pad.dir=d;pad.rep=.4;if(d)padMove(d)}else if(d&&(pad.rep-=dt)<=0){pad.rep=.16;padMove(d)}
   if(cy)(mode!='play'&&!$('rank').hidden?$('rL'):document.querySelector('.s:not([hidden])')).scrollTop+=cy*600*dt;
   if(hitB(0)||hitB(1)){pad.was=now;return padOK()}if(std&&hitB(9)&&mode=='pause'){pad.was=now;return pause(0)}}
