@@ -1,0 +1,19 @@
+# Tessie et les os magiques
+
+Un jeu de plateforme en 3D, à jouer dans le navigateur : https://jpdu01-jpg.github.io/tessie/
+
+Tessie court après les os. Une friandise la fait aller plus vite. Un os magique la change en loup : elle mange les sangliers et les loups s'enfuient. Eliott surgit parfois pour lui faire la fête, au risque de la faire tomber.
+
+Cinq niveaux, 5 vies pour toute la partie, deux balles cachées par niveau.
+
+## Commandes
+
+- Clavier : flèches ou ZQSD pour courir, Espace pour sauter, Échap pour la pause, M pour le son
+- Tactile : joystick à gauche, saut à droite
+- Manette : stick gauche pour courir, A, B, X ou Y pour sauter
+
+## Fabrication
+
+Le jeu tient dans `index.html`. Les sources sont dans `src/` ; `cd src && python3 build.py` le reconstruit.
+
+Décors, personnages, niveaux, musique et bruitages sont originaux. Le rendu 3D utilise three.js (licence MIT) et la police Nunito Sans (licence OFL).
