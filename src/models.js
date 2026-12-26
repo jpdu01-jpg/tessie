@@ -63,7 +63,7 @@ function mkTessie(){const g=G(),b=G();g.add(b);const r=0xA3642A,m=0xE2A04A,l=0xE
  furry(h,egg(.088,.066,.12,20),d,k,0,-.055,.2,.026,[0,.1,-1],120);furry(h,egg(.06,.035,.09,16),0x3A2114,0x6E4426,0,-.115,.17,.022,[0,-.4,-1],120);furry(h,egg(.05,.05,.03,14),d,0xB06E38,0,.06,.17,.03,[0,.8,-.6],120);
  face(h,.092,.035,.185,.036,0x3E2314,.322,-.028,.03,-.128);
  for(const s of[-1,1]){furry(h,earG(.07,.135),0x6E3A16,0xB87434,s*.125,.13,-.01,.035,[s*.3,.8,-.4],110,0,-.1,-s*.3);add(h,earG(.04,.09),0x4A2C20,s*.128,.143,.02,1,1,1,-.1,0,-s*.3)}
- add(b,new THREE.TorusGeometry(.27,.03,8,30),0x2F8F83,0,.72,.22,1,1,1,1.2);ball(b,0xFFC93C,0,.6,.5,.045);g.userData={b,h,t,L};return g}
+ g.userData={b,h,t,L};return g}
 /* Eliott, westie : longues mèches blanches qui tombent, barbe, sourcils, oreilles roses à l'intérieur */
 function mkEliott(){const g=G(),b=G();g.add(b);const r=0xDCD3C2,m=0xFFFFFF,l=0xFFF8EA;
  furry(b,egg(.2,.19,.36),r,m,0,.45,-.08,.13,[0,-1.1,-.3],62,1);furry(b,egg(.19,.1,.33),r,l,0,.34,-.06,.11,[0,-1.2,-.1],62,1);furry(b,egg(.185,.2,.13),r,m,0,.47,.2,.12,[0,-1.1,.15],62,1);
