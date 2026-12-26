@@ -1,7 +1,7 @@
 /* Niveaux : le parcours avance dans un cap (0 nord, 1 est, 2 sud, 3 ouest) et tourne avec turn:'R' ou 'L'.
    Dans un niveau, x est le décalage de côté et z la position le long du cap (négatif = vers l'avant). */
 const RI=[[1,0],[0,1],[-1,0],[0,-1]],FO=[[0,-1],[1,0],[0,1],[-1,0]],loc=(h,x,z)=>[x*RI[h][0]-z*FO[h][0],x*RI[h][1]-z*FO[h][1]];
-const NB=[71,102,102,122,126];/* nombre maximum d'os par niveau, connu du serveur de scores */
+const NB=[71,102,102,122,126,120,136];/* nombre maximum d'os par niveau, connu du serveur de scores */
 function buildLevel(n){const P=[],G=[],E=[],B=[],D=[],K=[],CP=[],L=[],M=[],A=[],X=[];let c={x:0,y:0,z:0,w:8,d:8},h=0,fin=null;
  const add=(x,y,z,lw,ld,o)=>{const odd=h%2,p={x,y,z,w:odd?ld:lw,d:odd?lw:ld,lw,ld,h,he:o.turn=='R'?(h+1)%4:o.turn=='L'?(h+3)%4:h,round:o.round,t:o.t||'snow',mv:o.mv&&[o.mv[0]=='x'&&odd?'z':o.mv[0],o.mv[1],o.mv[2]],main:!o.side,wz:o.wz||0};P.push(p);p.i=P.length-1;
   const at=(lx,lz)=>{const[a,b]=loc(h,lx,lz);return[x+a,z+b]};
@@ -56,4 +56,19 @@ function buildLevel(n){const P=[],G=[],E=[],B=[],D=[],K=[],CP=[],L=[],M=[],A=[],
   isle(1.8,4.8,{t:'tramp'});go(1.6,8,8,{y:3.4,turn:'L',cp:1});
   go(2,7,16,{g:'row',wz:1,wolves:[[-2.6,.38],[2.6,.38]]});go(2.2,5,11,{x:1.2,g:'row',wz:1});go(2,8,8,{turn:'R',cp:1,magic:1});
   go(2,9,16,{g:'row',e:[[4.5,3.6],[0,3.4],[-4.5,3.6]],ami:[-.34]});isle(2,3.8,{mv:['y',1.6,4.4],y:1.2,g:'one'});isle(1.8,14,{y:1.4,fin:1,g:'ring'})}
+ if(n==5){/* grande spirale qui se resserre vers le centre du canyon */
+  go(2.1,7,15,{g:'row',e:[[4.5,3.4],[0,3.6],[-4.5,3.4]]});isle(2.2,3.5,{mv:['x',2.6,3.9],g:'one'});isle(2.2,3.5,{mv:['x',-2.6,3.9],g:'one'});go(2.1,6,12,{g:'row',balls:[.28,-.02,-.32]});go(2,8,8,{turn:'R',cp:1,g:'ring'});
+  for(let i=0;i<4;i++)isle(1.7,3.1,{t:'crumble',x:i%2?1.4:-1.4,y:.8,g:'one'});isle(1.7,5,{cp:1});go(1.8,7,14,{g:'row',wz:1,wolves:[[-2,-.34,1],[2,-.34,1]]});isle(2.1,3.6,{mv:['y',1.7,4],y:.9,g:'one'});go(2,8,8,{y:.6,turn:'R',cp:1,g:'ring'});side(-1,2.5,3.6,3.6,{round:1,y:.8,dog:'T',g:'ring'});
+  go(2,4,15,{g:'row',treat:1});isle(4.2,5,{x:1.4,y:.4,arc:1,g:'one'});isle(4.2,5,{x:-1.4,y:.4,arc:1,g:'one'});isle(4,7,{x:-.4,arc:1,magic:1});go(1.8,8,8,{x:.4,turn:'R',cp:1,g:'ring'});
+  go(2,9,20,{g:'row',e:[[7,3.4],[3.5,3.8],[0,3.4],[-3.5,3.8],[-7,3.4]],ami:[-.3]});isle(2.2,3.5,{mv:['y',1.7,4],y:1,g:'one'});go(2,8,8,{y:.7,turn:'R',cp:1});side(-1,2.5,3.6,3.6,{round:1,y:.8,dog:'E',g:'ring'});
+  isle(1.8,4.6,{t:'tramp'});go(1.6,6,12,{y:3.4,g:'row',balls:[.3,0,-.3]});for(let i=0;i<2;i++)isle(1.6,3.1,{t:'crumble',x:i%2?1.3:-1.3,y:.6,g:'one'});go(1.7,8,8,{y:.5,turn:'R',cp:1,g:'ring'});
+  go(2,8,12,{g:'row',wz:2,wolves:[[-2.6,-.36,1],[2.6,-.36,1]]});go(2.2,7,7,{turn:'R',cp:1});isle(2.1,3.5,{mv:['x',2.4,3.7],y:.5,g:'one'});isle(2.1,3.5,{mv:['x',-2.4,3.7],y:.5,g:'one'});isle(2,13,{y:.5,fin:1,g:'ring'})}
+ if(n==6){/* banquise : couloirs de glace, plaques à la dérive et patinoires gardées par les ours */
+  go(1.8,6,14,{t:'gel',g:'row'});isle(1.6,8,{turn:'R',cp:1,g:'ring'});
+  go(1.8,9,16,{t:'gel',g:'row',e:[[-2,1.8]]});for(let i=0;i<4;i++)isle(1.4,4.4,{t:'gel',x:i%2?1.6:-1.6,g:'one'});go(1.6,8,8,{turn:'L',cp:1});side(1,2.4,3.8,3.8,{round:1,y:.7,dog:'T',g:'ring'});
+  go(1.6,18,18,{t:'gel',g:'ring',e:[[4,1.8],[-5,2]]});go(1.6,3,12,{t:'gel',g:'row'});isle(1.6,8,{turn:'L',cp:1});
+  go(1.8,5,15,{t:'gel',g:'row',treat:1});isle(3.8,8,{t:'gel',x:1,arc:1,g:'ring'});isle(3.6,8,{t:'gel',x:-1,arc:1,g:'ring'});isle(1.8,8,{turn:'R',cp:1,magic:1});
+  go(1.8,11,24,{t:'gel',g:'row',e:[[7,2],[1,2.2],[-4,2],[-9,2.2]],ami:[-.1]});for(let i=0;i<4;i++)isle(1.5,3.4,{t:'crumble',x:i%2?1.4:-1.4,y:.5,g:'one'});go(1.6,8,8,{y:.3,turn:'R',cp:1,g:'ring'});side(-1,2.4,3.8,3.8,{round:1,y:.7,dog:'E',g:'ring'});
+  go(1.8,6,16,{t:'gel',g:'row',balls:[.28,-.02,-.32]});isle(1.9,4.4,{t:'gel',mv:['x',2.4,4.6],g:'one'});isle(1.9,4.4,{t:'gel',mv:['x',-2.4,4.6],g:'one'});isle(1.8,8,{turn:'L',cp:1,magic:1});
+  go(1.6,16,18,{t:'gel',g:'ring',e:[[5,2],[-1,2.2],[-6,2]]});go(1.6,3,10,{t:'gel',g:'row'});isle(1.7,7,{cp:1});isle(1.6,4.8,{t:'tramp'});isle(1.5,15,{y:3.5,fin:1,g:'ring'})}
  const N=NB[n],T=G.length;return{P,G:T>N?G.filter((_,i)=>Math.floor((i+1)*N/T)>Math.floor(i*N/T)):G,E,B,D,K,CP,L,M,A,X,fin}}
