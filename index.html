@@ -197,15 +197,15 @@ const wet=new THREE.MeshPhongMaterial({color:0x17120F,shininess:120,specular:0xf
 /* yeux brillants, truffe humide avec narines, langue */
 function face(h,x,y,z,r,iris,nz,ny,nr,ty){for(const s of[-1,1]){ball(h,0x1A1310,s*x,y,z-.012,r*1.22,r*1.15,r);ball(h,iris,s*x,y,z,r);ball(h,wet,s*x,y,z+r*.32,r*.78);const g=new THREE.MeshBasicMaterial({color:0xffffff});ball(h,g,s*x-r*.28,y+r*.4,z+r*.98,r*.27);ball(h,g,s*x+r*.3,y-r*.25,z+r*1.02,r*.12)}
  ball(h,wet,0,ny,nz,nr*1.15,nr*.85,nr*.8);for(const s of[-1,1])ball(h,0x050404,s*nr*.45,ny-nr*.15,nz+nr*.66,nr*.24);ball(h,0xF08A93,0,ty,nz-.045,nr*.95,nr*1.35,nr*.5);ball(h,0xD96A78,0,ty,nz-.022,nr*.1,nr*1.1,nr*.4)}
-/* Tessie, spitz : long poil doré, collerette claire, dos et museau bruns, bouts de pattes crème */
-function mkTessie(){const g=G(),b=G();g.add(b);const r=0xB56A28,m=0xFFB65C,l=0xFFE2A8,d=0x5A3018,k=0xA8683A;
- furry(b,egg(.265,.245,.35),r,m,0,.47,-.1,.17,[0,-.45,-.85],78);furry(b,egg(.15,.09,.27),0x7A4218,0xDE8E40,0,.65,-.14,.13,[0,-.1,-1],78);furry(b,egg(.27,.25,.19),0xD6924A,l,0,.53,.15,.21,[0,-.7,.1],70);
+/* Tessie, spitz : long poil doré, collerette à peine plus claire, dos et museau bruns, bouts de pattes sable */
+function mkTessie(){const g=G(),b=G();g.add(b);const r=0xA3642A,m=0xE2A04A,l=0xEBB05C,d=0x5A3018,k=0xA8683A;
+ furry(b,egg(.265,.245,.35),r,m,0,.47,-.1,.17,[0,-.45,-.85],78);furry(b,egg(.15,.09,.27),0x6E3A16,0xB56C2C,0,.65,-.14,.13,[0,-.1,-1],78);furry(b,egg(.27,.25,.19),0xBC7C38,l,0,.53,.15,.21,[0,-.7,.1],70);
  const t=G();t.position.set(0,.64,-.42);b.add(t);furry(t,egg(.12,.2,.12),r,l,0,.17,-.04,.19,[0,.75,-.75],70);
- const L=[];for(const x of[-.14,.14])for(const z of[-.3,.2]){const q=G();q.position.set(x,.32,z);b.add(q);furry(q,egg(.068,.15,.075,16),r,m,0,-.1,0,.055,[0,-1,-.2],88);furry(q,egg(.066,.045,.09,16),0xB98A5C,0xFFF1DC,0,-.265,.025,.028,[0,-.4,.6],100);for(const s of[-1,0,1])ball(q,0x2A1D18,s*.032,-.285,.118,.012);L.push(q)}
- const h=G();h.position.set(0,.88,.3);b.add(h);furry(h,egg(.21,.19,.19),r,m,0,0,0,.085,[0,.25,-1],92);for(const s of[-1,1])furry(h,egg(.095,.13,.09,18),0xD6924A,l,s*.15,-.075,.02,.15,[s*.9,-.5,-.5],76);
+ const L=[];for(const x of[-.14,.14])for(const z of[-.3,.2]){const q=G();q.position.set(x,.32,z);b.add(q);furry(q,egg(.068,.15,.075,16),r,m,0,-.1,0,.055,[0,-1,-.2],88);furry(q,egg(.066,.045,.09,16),0x9A6234,0xE0B27C,0,-.265,.025,.028,[0,-.4,.6],100);for(const s of[-1,0,1])ball(q,0x2A1D18,s*.032,-.285,.118,.012);L.push(q)}
+ const h=G();h.position.set(0,.88,.3);b.add(h);furry(h,egg(.21,.19,.19),r,m,0,0,0,.085,[0,.25,-1],92);for(const s of[-1,1])furry(h,egg(.095,.13,.09,18),0xBC7C38,l,s*.15,-.075,.02,.15,[s*.9,-.5,-.5],76);
  furry(h,egg(.088,.066,.12,20),d,k,0,-.055,.2,.026,[0,.1,-1],120);furry(h,egg(.06,.035,.09,16),0x3A2114,0x6E4426,0,-.115,.17,.022,[0,-.4,-1],120);furry(h,egg(.05,.05,.03,14),d,0xB06E38,0,.06,.17,.03,[0,.8,-.6],120);
  face(h,.092,.035,.185,.036,0x3E2314,.322,-.028,.03,-.128);
- for(const s of[-1,1]){furry(h,earG(.07,.135),0x7A4218,0xD98A3E,s*.125,.13,-.01,.035,[s*.3,.8,-.4],110,0,-.1,-s*.3);add(h,earG(.04,.09),0x4A2C20,s*.128,.143,.02,1,1,1,-.1,0,-s*.3)}
+ for(const s of[-1,1]){furry(h,earG(.07,.135),0x6E3A16,0xB87434,s*.125,.13,-.01,.035,[s*.3,.8,-.4],110,0,-.1,-s*.3);add(h,earG(.04,.09),0x4A2C20,s*.128,.143,.02,1,1,1,-.1,0,-s*.3)}
  add(b,new THREE.TorusGeometry(.27,.03,8,30),0x2F8F83,0,.72,.22,1,1,1,1.2);ball(b,0xFFC93C,0,.6,.5,.045);g.userData={b,h,t,L};return g}
 /* Eliott, westie : longues mèches blanches qui tombent, barbe, sourcils, oreilles roses à l'intérieur */
 function mkEliott(){const g=G(),b=G();g.add(b);const r=0xDCD3C2,m=0xFFFFFF,l=0xFFF8EA;
