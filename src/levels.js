@@ -1,11 +1,11 @@
 /* Niveaux : le parcours avance dans un cap (0 nord, 1 est, 2 sud, 3 ouest) et tourne avec turn:'R' ou 'L'.
    Dans un niveau, x est le décalage de côté et z la position le long du cap (négatif = vers l'avant). */
 const RI=[[1,0],[0,1],[-1,0],[0,-1]],FO=[[0,-1],[1,0],[0,1],[-1,0]],loc=(h,x,z)=>[x*RI[h][0]-z*FO[h][0],x*RI[h][1]-z*FO[h][1]];
-const NB=[71,102,102,122,126,120,136];/* nombre maximum d'os par niveau, connu du serveur de scores */
+const NB=[71,102,102,122,126,120,136,150];/* nombre maximum d'os par niveau, connu du serveur de scores */
 function buildLevel(n){const P=[],G=[],E=[],B=[],D=[],K=[],CP=[],L=[],M=[],A=[],X=[];let c={x:0,y:0,z:0,w:8,d:8},h=0,fin=null;
- const add=(x,y,z,lw,ld,o)=>{const odd=h%2,p={x,y,z,w:odd?ld:lw,d:odd?lw:ld,lw,ld,h,he:o.turn=='R'?(h+1)%4:o.turn=='L'?(h+3)%4:h,round:o.round,t:o.t||'snow',mv:o.mv&&[o.mv[0]=='x'&&odd?'z':o.mv[0],o.mv[1],o.mv[2]],main:!o.side,wz:o.wz||0};P.push(p);p.i=P.length-1;
+ const add=(x,y,z,lw,ld,o)=>{const odd=h%2,p={x,y,z,w:odd?ld:lw,d:odd?lw:ld,lw,ld,h,he:o.turn=='R'?(h+1)%4:o.turn=='L'?(h+3)%4:h,round:o.round,t:o.t||'snow',mv:o.mv&&[o.mv[0]=='x'&&odd?'z':o.mv[0],o.mv[1],o.mv[2]],main:!o.side,wz:o.wz||0,rain:o.rain,rv:(o.rv||[]).map(q=>[q[0]*ld,q[1]]),jets:(o.jets||[]).map((q,i)=>{const[a,b]=loc(h,q[0],q[1]*ld);return{a,b,ph:i*1.05}})};P.push(p);p.i=P.length-1;
   const at=(lx,lz)=>{const[a,b]=loc(h,lx,lz);return[x+a,z+b]};
-  if(o.g=='row'){const k=Math.max(2,Math.round(ld/2));for(let i=0;i<k;i++){const[a,b]=at(0,ld/2-(i+.5)*ld/k);G.push([a,y+.8,b,p])}}
+  if(o.g=='row'){const k=Math.max(2,Math.round(ld/2));for(let i=0;i<k;i++){const lz=ld/2-(i+.5)*ld/k,[a,b]=at(0,lz);G.push([a,y+(p.rv.some(r=>Math.abs(r[0]-lz)<r[1]/2+.4)?2:.8),b,p])}}
   if(o.g=='ring'){const k=lw>11?10:6;for(let i=0;i<k;i++)G.push([x+Math.cos(i*TAU/k)*lw*.3,y+.8,z+Math.sin(i*TAU/k)*ld*.3,p])}
   if(o.g=='one')G.push([x,y+.8,z,p]);
   if(o.cp)CP.push({x,y,z,p,h:p.he});if(o.dog)D.push({x,y,z,k:o.dog,p});if(o.treat){const[a,b]=at(0,ld*.3);K.push([a,y+.2,b])}if(o.magic)M.push([x,y+.2,z]);
@@ -71,4 +71,14 @@ function buildLevel(n){const P=[],G=[],E=[],B=[],D=[],K=[],CP=[],L=[],M=[],A=[],
   go(1.8,11,24,{t:'gel',g:'row',e:[[7,2],[1,2.2],[-4,2],[-9,2.2]],ami:[-.1]});for(let i=0;i<4;i++)isle(1.5,3.4,{t:'crumble',x:i%2?1.4:-1.4,y:.5,g:'one'});go(1.6,8,8,{y:.3,turn:'R',cp:1,g:'ring'});side(-1,2.4,3.8,3.8,{round:1,y:.7,dog:'E',g:'ring'});
   go(1.8,6,16,{t:'gel',g:'row',balls:[.28,-.02,-.32]});isle(1.9,4.4,{t:'gel',mv:['x',2.4,4.6],g:'one'});isle(1.9,4.4,{t:'gel',mv:['x',-2.4,4.6],g:'one'});isle(1.8,8,{turn:'L',cp:1,magic:1});
   go(1.6,16,18,{t:'gel',g:'ring',e:[[5,2],[-1,2.2],[-6,2]]});go(1.6,3,10,{t:'gel',g:'row'});isle(1.7,7,{cp:1});isle(1.6,4.8,{t:'tramp'});isle(1.5,15,{y:3.5,fin:1,g:'ring'})}
+ if(n==7){/* tour du cratère : coulées à sauter, jets de lave et bombes volcaniques */
+  go(1.9,7,16,{g:'row',rv:[[0,1.7]]});isle(1.8,8,{turn:'R',cp:1,g:'ring'});
+  go(1.9,7,21,{g:'row',rv:[[.24,2],[-.2,2.3]]});for(let i=0;i<4;i++)isle(1.6,3.2,{t:'crumble',x:i%2?1.3:-1.3,y:.4,g:'one'});go(1.7,8,8,{y:.3,turn:'L',cp:1});side(1,2.4,3.8,3.8,{round:1,y:.7,dog:'T',g:'ring'});
+  go(1.9,6,20,{g:'row',jets:[[0,.3],[-1.5,.04],[1.5,-.1],[0,-.34]]});isle(2.1,3.7,{mv:['x',2.4,4],g:'one'});isle(2.1,3.7,{mv:['x',-2.4,4],g:'one'});isle(2,8,{cp:1,magic:1});
+  go(1.9,9,22,{g:'row',rain:1,e:[[6,3.4],[0,3.6],[-6,3.4]]});go(2,8,8,{turn:'R',cp:1,g:'ring'});
+  const q=go(1.9,8,27,{g:'row',rain:1,rv:[[.33,2],[.07,2.2],[-.18,2]]});X.push({k:'volcan',x:q.x+4,z:q.z+27});isle(2.1,3.7,{mv:['y',1.5,4.2],y:.8,g:'one'});go(2,8,8,{y:.4,turn:'R',cp:1});side(-1,2.4,3.8,3.8,{round:1,y:.7,dog:'E',g:'ring'});
+  go(2,4.4,16,{g:'row',treat:1});isle(4,5.4,{x:1.3,arc:1,g:'one'});isle(4,5.4,{x:-1.3,arc:1,g:'one'});isle(3.8,8,{x:.4,arc:1,turn:'L',cp:1,magic:1});
+  go(1.9,9,20,{g:'row',rain:1,e:[[6,3.6],[2.2,3.4],[-2,3.6],[-6,3.4]],ami:[-.42]});go(2,8,13,{g:'row',wz:1,wolves:[[-2.5,-.36,1],[2.5,-.36,1]]});isle(1.8,6,{cp:1});isle(1.6,4.8,{t:'tramp'});go(1.6,8,8,{y:3.4,turn:'L',cp:1,g:'ring'});
+  go(2,7,22,{g:'row',rv:[[.3,2.2],[-.27,2.4]],jets:[[-1.8,.02],[1.8,.02]]});for(let i=0;i<4;i++)isle(1.6,3.1,{t:'crumble',x:i%2?1.4:-1.4,y:.5,g:'one'});isle(1.6,7,{y:.3,cp:1});
+  go(1.9,8,20,{g:'row',rain:1,rv:[[.26,2.2],[-.2,2.2]]});isle(2,14,{y:.5,fin:1,g:'ring'})}
  const N=NB[n],T=G.length;return{P,G:T>N?G.filter((_,i)=>Math.floor((i+1)*N/T)>Math.floor(i*N/T)):G,E,B,D,K,CP,L,M,A,X,fin}}

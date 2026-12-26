@@ -4,7 +4,7 @@ Un jeu de plateforme en 3D, à jouer dans le navigateur : https://jpdu01-jpg.git
 
 Tessie court après les os. Une friandise la fait aller plus vite. Un os magique la change en loup : elle mange les sangliers et les loups s'enfuient. Eliott surgit parfois pour lui faire la fête, au risque de la faire tomber.
 
-Sept niveaux (le dernier sur la banquise, avec de la glace glissante et des ours blancs), 5 vies pour toute la partie, deux balles cachées par niveau.
+Huit niveaux (dont une banquise glissante gardée par des ours blancs, puis une vallée de volcans en éruption avec des coulées de lave à sauter), 5 vies pour toute la partie, deux balles cachées par niveau.
 
 ## Commandes
 
