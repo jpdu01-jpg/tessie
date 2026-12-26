@@ -2,7 +2,7 @@
 
 Un jeu de plateforme en 3D, à jouer dans le navigateur : https://jpdu01-jpg.github.io/tessie/
 
-Tessie court après les os. Une friandise la fait aller plus vite. Un os magique la change en loup : elle mange les sangliers et les loups s'enfuient. Eliott surgit parfois pour lui faire la fête, au risque de la faire tomber.
+Tessie court après les os. Une friandise la fait aller plus vite. Un os magique la change en loup : elle mange les sangliers et les loups s'enfuient. Eliott surgit parfois pour lui faire la fête, au risque de la faire tomber. Un sifflet d'or, un par niveau à partir du deuxième, l'appelle à la rescousse : il court avec Tessie et dévore ses adversaires pendant 15 secondes. Dans le canyon et la vallée des volcans, un vautour pique sur Tessie ; il vire mal, il faut zigzaguer.
 
 Huit niveaux (dont une banquise glissante gardée par des ours blancs, puis une vallée de volcans en éruption avec des coulées de lave à sauter), 5 vies pour toute la partie, deux balles cachées par niveau.
 
