@@ -6,6 +6,8 @@ Tessie court après les os. Une friandise la fait aller plus vite. Un os magique
 
 Huit niveaux (dont une banquise glissante gardée par des ours blancs, puis une vallée de volcans en éruption avec des coulées de lave à sauter), 5 vies pour toute la partie, deux balles cachées par niveau.
 
+Un joueur qui a terminé un niveau peut ensuite le refaire seul, avec 5 vies. Le classement garde son meilleur score.
+
 ## Commandes
 
 - Clavier : flèches ou ZQSD pour courir, Espace pour sauter, Échap pour la pause, M pour le son
