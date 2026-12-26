@@ -1,6 +1,8 @@
 import base64,os
+# JEU=neo construit la version avec Neo le colley et Mokka le chat, dans le dossier « Jeu Neo »
+NEO=os.environ.get('JEU')=='neo'
 # Adresse du serveur de scores ; vide = classement masqué
-API=os.environ.get('API','https://gravel-noel-scores.jpdu01.workers.dev/tessie')
+API=os.environ.get('API','https://gravel-noel-scores.jpdu01.workers.dev/'+('neo' if NEO else 'tessie'))
 b=lambda f:base64.b64encode(open(f,'rb').read()).decode(); r=lambda f:open(f).read()
 three=r('three.min.js')
 css='''@font-face{font-family:NS;font-weight:600;src:url(data:font/ttf;base64,%s)}@font-face{font-family:NS;font-weight:900;src:url(data:font/ttf;base64,%s)}
@@ -29,5 +31,17 @@ html='''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="v
 <section class="s" id="rank" hidden><div><h2>Classement</h2><div class="b" id="rT"></div><p id="rM" role="status" style="margin:14px 0 0"></p><ol id="rL"></ol><p id="rN"></p><div class="b"><button id="rB">Retour</button></div></div></section>
 <section class="s" id="name" hidden><div><h2>Qui joue ?</h2><p>Ton nom ou un surnom. Il sera visible par tous dans le classement.</p><form id="sf"><input id="nm" maxlength="20" autocomplete="nickname" aria-label="Ton nom ou surnom" placeholder="Ton nom ou surnom"><button class="main" id="sB">C’est parti</button></form><p id="nE" role="alert"></p><div class="b"><button id="nS">Jouer sans classement</button><button id="nB">Retour</button></div></div></section>
 <section class="s" id="cal" hidden><div><h2>Calibrer la manette</h2><p id="cT" role="status"></p><div class="st"><div><i id="c0"></i></div><div><i id="c1"></i></div></div><div class="b"><button class="main" id="cO">Terminer</button><button id="cR">Recommencer</button></div></div></section>
-<script>'''+three+'''</script><script>'''+r('levels.js')+r('audio.js')+r('models.js')+r('game.js').replace('/*PAD*/',r('pad.js')).replace('/*SCORES*/',r('scores.js').replace('__API__',API))+'''</script></body></html>'''
-open('../index.html','w').write(html);print(len(html)//1024,'Ko')
+<script>'''+three+'''</script><script>'''+r('levels.js')+r('audio.js')+r('models.js')+(r('neo.js') if NEO else '')+'/*JEU*/'+r('game.js').replace('/*PAD*/',r('pad.js')).replace('/*SCORES*/',r('scores.js').replace('__API__',API))+'''</script></body></html>'''
+if NEO:
+    # tout ce qui suit les modèles, plus les textes de la page
+    a,j=html.split('/*JEU*/');t0,t1=a.split('<script>',1)
+    def ch(s,L):
+        for x,y in L:
+            assert x in s,x
+            s=s.replace(x,y)
+        return s
+    t0=ch(t0,[('elle mange les','il mange les'),('Tessie','Neo'),('Eliott','Mokka')])
+    j=ch(j,[('Le grand os est à elle, et Eliott remue la queue.','Le grand os est à lui, et Mokka ronronne.'),('Attrapée !','Attrapé !'),('d’Eliott','de Mokka'),("fx('bark',1)","fx('meow')"),('tessieos','neoos'),('mkWolf(0xD08A45,0x97592A,0xFFE3BD)','mkWolf(0x2E282B,0x141113,0xF4EFE6)'),('Tessie','Neo'),('Eliott','Mokka')])
+    html=t0+'<script>'+t1+j
+os.makedirs('../../Jeu Neo',exist_ok=True)
+open('../../Jeu Neo/index.html' if NEO else '../index.html','w').write(html);print(len(html)//1024,'Ko')
