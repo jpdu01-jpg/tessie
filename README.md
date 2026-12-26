@@ -18,6 +18,8 @@ Le nom est demandé au début de la partie et le score part tout seul à la fin.
 
 ## Fabrication
 
+La fourrure de Tessie et d'Eliott est faite de couches transparentes empilées (« shell texturing ») ; le jeu en dessine moins sur téléphone, et encore moins si l'appareil est lent.
+
 Le jeu tient dans `index.html`. Les sources sont dans `src/` ; `cd src && python3 build.py` le reconstruit.
 
 Décors, personnages, niveaux, musique et bruitages sont originaux. Le rendu 3D utilise three.js (licence MIT) et la police Nunito Sans (licence OFL).
